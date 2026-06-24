@@ -71,7 +71,16 @@ npm install
 npm run test:local
 ```
 
-> Скриншоты Postman-тестов и Kafka UI (http://localhost:8090) — приложить после локального запуска docker compose.
+**Скриншот Postman-тестов** (42/42 assertions passed):
+
+![Postman tests](postman.png)
+
+**Скриншот Kafka UI** (http://localhost:8090):
+
+![Kafka UI](Kafka.png)
+
+![Kafka Topics](Kafka-Topics.png)
+
 
 # Задание 3
 
