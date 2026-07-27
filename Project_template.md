@@ -86,10 +86,13 @@ npm run test:local
 
 ### CI/CD
 
-Доработан `.github/workflows/docker-build-push.yml`:
-- Добавлена сборка и push образов `events-service` и `proxy-service` в GHCR
-- Образы: `ghcr.io/timofeevkoffice/sprint2/{service}:latest`
-- Триггер: push в `main` при изменении `src/**`
+Обновлён `.github/workflows/api-tests.yml` (переименован в **CI/CD Pipeline**):
+- **Job 1: Run API Tests** — тесты через Docker Compose + Newman
+- **Job 2: Build and Push Docker Images** — сборка и push всех 4 образов в GHCR после успешных тестов
+- Образы: `ghcr.io/timofeevkoffice/sprint2/{monolith,movies-service,events-service,proxy-service}:latest`
+- Триггер: push в `main` / `cinema` при изменении кода
+
+> После push в ветку `cinema` в GitHub Actions появятся обе джобы. Убедитесь, что пакеты в GHCR **публичные** (Package settings → Change visibility → Public).
 
 ### Proxy в Kubernetes
 
@@ -132,10 +135,17 @@ curl http://cinemaabyss.example.com/api/movies
 
 Helm-чарты доработаны:
 
-1. **`src/kubernetes/helm/values.yaml`** — образы обновлены на `ghcr.io/timofeevkoffice/sprint2/*`, imagePullSecret настроен
-2. **`templates/services/proxy-service.yaml`** — Deployment + Service с envFrom configmap, probes
-3. **`templates/services/events-service.yaml`** — Deployment + Service с KAFKA_BROKERS, probes
-4. Исправлен `MOVIES_SERVICE_URL` в helm configmap: `movies-service` вместо `movies`
+1. **`src/kubernetes/helm/values.yaml`** — образы `ghcr.io/timofeevkoffice/sprint2/*`, `imagePullSecrets.enabled: false` (публичный GHCR)
+2. **`templates/dockerconfigsecret.yaml`** — секрет создаётся только при `imagePullSecrets.enabled: true`
+3. Для приватного реестра: создайте PAT с `read:packages`, сгенерируйте `.dockerconfigjson` и установите:
+   ```bash
+   helm install cinemaabyss ./src/kubernetes/helm \
+     --set imagePullSecrets.enabled=true \
+     --set imagePullSecrets.dockerconfigjson="$(cat ~/.docker/config.json | base64 -w0)"
+   ```
+4. **`templates/services/proxy-service.yaml`** — Deployment + Service с envFrom configmap, probes
+5. **`templates/services/events-service.yaml`** — Deployment + Service с KAFKA_BROKERS, probes
+6. Исправлен `MOVIES_SERVICE_URL` в helm configmap: `movies-service` вместо `movies`
 
 **Установка:**
 ```bash
