@@ -1,0 +1,125 @@
+<mxfile host="app.diagrams.net" modified="2026-06-24T00:00:00.000Z" agent="CinemaAbyss" version="24.0.0">
+  <diagram id="cinemaabyss-tobe-c4" name="CinemaAbyss To-Be C4 Container">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="КиноБездна — To-Be Architecture (C4 Container Diagram)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="800" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="boundary" value="CinemaAbyss Platform" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;verticalAlign=top;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="1440" height="900" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="clients" value="Клиенты&#xa;[Web, Mobile, Smart TV]&#xa;&#xa;Пользователи просматривают контент,&#xa;управляют подписками и избранным" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6F;" vertex="1" parent="1">
+          <mxGeometry x="120" y="180" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="proxy" value="API Gateway (Proxy)&#xa;[Go]&#xa;&#xa;Единая точка входа.&#xa;Strangler Fig: постепенная&#xa;миграция трафика movies" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;fontColor=#ffffff;strokeColor=#0E5DAD;" vertex="1" parent="1">
+          <mxGeometry x="420" y="180" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="monolith" value="Monolith&#xa;[Go]&#xa;&#xa;Users, Payments,&#xa;Subscriptions, Discounts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;" vertex="1" parent="1">
+          <mxGeometry x="720" y="140" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="movies" value="Movies Service&#xa;[Go Microservice]&#xa;&#xa;Метаданные фильмов:&#xa;жанры, актёры, рейтинги" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;" vertex="1" parent="1">
+          <mxGeometry x="720" y="300" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="events" value="Events Service&#xa;[Go Microservice]&#xa;&#xa;Асинхронная обработка&#xa;событий User/Payment/Movie" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;" vertex="1" parent="1">
+          <mxGeometry x="720" y="460" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="kafka" value="Apache Kafka&#xa;[Message Broker]&#xa;&#xa;movie-events, user-events,&#xa;payment-events topics" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="460" width="180" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="postgres" value="PostgreSQL&#xa;[Database]&#xa;&#xa;Users, Movies, Payments,&#xa;Subscriptions, Metadata" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="180" width="180" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="k8s" value="Kubernetes Cluster&#xa;[Orchestration]&#xa;&#xa;Helm charts, Ingress,&#xa;CI/CD deployment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C8EBF;fontColor=#ffffff;strokeColor=#5A7A9E;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="620" width="780" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="cicd" value="GitHub Actions&#xa;[CI/CD]&#xa;&#xa;Build, test, push&#xa;to GHCR" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C8EBF;fontColor=#ffffff;strokeColor=#5A7A9E;" vertex="1" parent="1">
+          <mxGeometry x="120" y="620" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="recommend" value="Recommendation System&#xa;[External]&#xa;&#xa;Асинхронные рекомендации" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="300" width="200" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="clients" target="proxy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1l" value="HTTPS/REST" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e1">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="proxy" target="monolith">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2l" value="users, payments,&#xa;subscriptions" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e2">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="proxy" target="movies">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3l" value="movies (gradual %)" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e3">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="proxy" target="events">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4l" value="/api/events" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e4">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="monolith" target="postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5l" value="SQL" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e5">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="movies" target="postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6l" value="SQL" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;" edge="1" parent="1" source="events" target="kafka">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7l" value="produce/consume" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e7">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="monolith" target="recommend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8l" value="async" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e8">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;" edge="1" parent="1" source="cicd" target="k8s">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9l" value="deploy" style="edgeLabel;html=1;align=center;verticalAlign=middle;" vertex="1" connectable="0" parent="e9">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset"/></mxGeometry>
+        </mxCell>
+
+        <mxCell id="legend" value="Легенда C4:&#xa;• Синие блоки — контейнеры приложения&#xa;• Серые цилиндры — хранилища данных&#xa;• Пунктирные связи — постепенная миграция / async&#xa;• Strangler Fig: proxy переключает % трафика movies" style="text;html=1;strokeColor=#666666;fillColor=#FFFFCC;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="120" y="780" width="500" height="100" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
