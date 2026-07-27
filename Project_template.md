@@ -86,13 +86,11 @@ npm run test:local
 
 ### CI/CD
 
-Обновлён `.github/workflows/api-tests.yml` (переименован в **CI/CD Pipeline**):
-- **Job 1: Run API Tests** — тесты через Docker Compose + Newman
-- **Job 2: Build and Push Docker Images** — сборка и push всех 4 образов в GHCR после успешных тестов
-- Образы: `ghcr.io/timofeevkoffice/sprint2/{monolith,movies-service,events-service,proxy-service}:latest`
-- Триггер: push в `main` / `cinema` при изменении кода
+В `.github/workflows/api-tests.yml` настроены две джобы:
+- `Run API Tests` — запуск Postman-тестов через Docker Compose
+- `Build and Push Docker Images` — сборка и push образов в GHCR
 
-> После push в ветку `cinema` в GitHub Actions появятся обе джобы. Убедитесь, что пакеты в GHCR **публичные** (Package settings → Change visibility → Public).
+Образы: `ghcr.io/timofeevkoffice/sprint2/{monolith,movies-service,events-service,proxy-service}:latest`
 
 ### Proxy в Kubernetes
 
@@ -133,19 +131,10 @@ curl http://cinemaabyss.example.com/api/movies
 
 # Задание 4
 
-Helm-чарты доработаны:
-
-1. **`src/kubernetes/helm/values.yaml`** — образы `ghcr.io/timofeevkoffice/sprint2/*`, `imagePullSecrets.enabled: false` (публичный GHCR)
-2. **`templates/dockerconfigsecret.yaml`** — секрет создаётся только при `imagePullSecrets.enabled: true`
-3. Для приватного реестра: создайте PAT с `read:packages`, сгенерируйте `.dockerconfigjson` и установите:
-   ```bash
-   helm install cinemaabyss ./src/kubernetes/helm \
-     --set imagePullSecrets.enabled=true \
-     --set imagePullSecrets.dockerconfigjson="$(cat ~/.docker/config.json | base64 -w0)"
-   ```
-4. **`templates/services/proxy-service.yaml`** — Deployment + Service с envFrom configmap, probes
-5. **`templates/services/events-service.yaml`** — Deployment + Service с KAFKA_BROKERS, probes
-6. Исправлен `MOVIES_SERVICE_URL` в helm configmap: `movies-service` вместо `movies`
+Доработаны Helm-чарты в `src/kubernetes/helm`:
+- образы из GHCR: `ghcr.io/timofeevkoffice/sprint2/*`
+- добавлены proxy-service и events-service
+- `imagePullSecrets.enabled: false` — образы публичные, секрет не нужен
 
 **Установка:**
 ```bash
